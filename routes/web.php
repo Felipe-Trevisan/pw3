@@ -1,9 +1,52 @@
 <?php
 
 use App\Http\Controllers\KeepController;
+use App\Http\Controllers\TarefaController;
 use App\Models\Nota;
+use App\Models\Tarefa;
 use Illuminate\Support\Facades\Route;
 use function PHPUnit\Framework\isNumeric;
+
+Route::get('/tarefa', [TarefaController::class, 'index'])->name('tarefa.index');
+
+Route::get('/tarefa/create', [TarefaController::class, 'create'])->name('tarefa.create');
+
+Route::post('/tarefa/create', [TarefaController::class, 'create']);
+
+Route::get('tarefa/edit/{nota}', [TarefaController::class, 'edit'])->name('tarefa.edit');
+
+Route::put('tarefa/edit/{nota}', [TarefaController::class, 'edit']);
+
+Route::get('tarefa/delete/{nota}', [TarefaController::class, 'delete'])->name('tarefa.delete');
+
+Route::delete('tarefa/delete/{nota}', [TarefaController::class, 'delete']);
+
+Route::get('tarefa/trash', [TarefaController::class, 'trash']) -> name('tarefa.trash');
+
+Route::get('tarefa/trash/{nota}/restore', [TarefaController::class, 'restore'])->withTrashed()->name('tarefa.trash.restore');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -55,4 +98,8 @@ Route::get('keep/trash', [KeepController::class, 'trash']) -> name('keep.trash')
 
 Route::get('keep/trash/{nota}/restore', [KeepController::class, 'restore'])->withTrashed()->name('keep.trash.restore');
 
-Route::get('/keep/trash/{nota}/delete',[KeepController::class,'delete'])->withTrashed()->name('keep.trash.delete');
+
+
+Route::get('/keep/trash/{nota}/delete',[KeepController::class,'deleteDeVerdade'])->withTrashed()->name('keep.trash.delete');
+
+Route::delete('keep/trash/{nota}/delete', [KeepController::class, 'deleteDeVerdade']) ->withTrashed();

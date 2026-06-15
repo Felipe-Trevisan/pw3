@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Nota;
 use Illuminate\Http\Request;
+use function PHPUnit\Framework\returnArgument;
 
 class KeepController extends Controller
 {
@@ -86,5 +87,20 @@ if($request->isMethod('put')){
 
         return redirect()->route('keep.index')->with('mensagem', 'Nota restaurada com sucesso!');
     }
+
+    public function deleteDeVerdade(Nota $nota){
+        if(request()->isMethod('delete')){
+            if($nota->imagem){
+                \Storage::disk('public')->delete($nota->imagem);
+            }
+            $nota->forceDelete();
+
+            return redirect()->route('keep.trash')->with('mensagem', 'Nota excluída permanentemente.');
+        }
+
+return view('keep.deleteDeVerdade', [
+    'nota' => $nota
+]);
+}
 }
 
