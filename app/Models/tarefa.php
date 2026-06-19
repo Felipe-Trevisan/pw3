@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Tarefa extends Model
 {
     use SoftDeletes;
-    protected $fillable = ['nota', 'cor', 'imagem'];
+    protected $fillable = ['nota', 'imagem', 'conclusao'];
 }

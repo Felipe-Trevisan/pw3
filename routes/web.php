@@ -7,24 +7,21 @@ use App\Models\Tarefa;
 use Illuminate\Support\Facades\Route;
 use function PHPUnit\Framework\isNumeric;
 
+
+//Tarefas
 Route::get('/tarefa', [TarefaController::class, 'index'])->name('tarefa.index');
 
 Route::get('/tarefa/create', [TarefaController::class, 'create'])->name('tarefa.create');
 
 Route::post('/tarefa/create', [TarefaController::class, 'create']);
 
-Route::get('tarefa/edit/{nota}', [TarefaController::class, 'edit'])->name('tarefa.edit');
+Route::get('tarefa/edit/{tarefa}', [TarefaController::class, 'edit'])->name('tarefa.edit');
 
-Route::put('tarefa/edit/{nota}', [TarefaController::class, 'edit']);
+Route::put('tarefa/edit/{tarefa}', [TarefaController::class, 'edit']);
 
-Route::get('tarefa/delete/{nota}', [TarefaController::class, 'delete'])->name('tarefa.delete');
+Route::get('tarefa/delete/{tarefa}', [TarefaController::class, 'delete'])->name('tarefa.delete');
 
-Route::delete('tarefa/delete/{nota}', [TarefaController::class, 'delete']);
-
-Route::get('tarefa/trash', [TarefaController::class, 'trash']) -> name('tarefa.trash');
-
-Route::get('tarefa/trash/{nota}/restore', [TarefaController::class, 'restore'])->withTrashed()->name('tarefa.trash.restore');
-
+Route::delete('tarefa/delete/{tarefa}', [TarefaController::class, 'delete']);
 
 
 

@@ -20,20 +20,20 @@
         </ul>
     </div>
     @endif
-    <form method="post" action="{{ isset($nota) ? route('tarefa.edit', $nota['id']) : route('tarefa.create') }}" enctype="multipart/form-data">
+    <form method="post" action="{{ isset($tarefa) ? route('tarefa.edit', $tarefa['id']) : route('tarefa.create') }}" enctype="multipart/form-data">
         @csrf
 
-    @if (isset($nota))
+    @if (isset($tarefa))
     @method('PUT')
     @endif
 
-        <textarea name="nota">{{ old('nota', $nota['nota'] ?? '') }}</textarea>
+        Tarefa: <textarea name="nota">{{ old('nota', $tarefa['nota'] ?? '') }}</textarea>
         <br>
         <br>
         Imagem: <input type="file" name="imagem">
         <br>
         <br>
-        <input type="color" name="cor" value="{{ old('cor', $nota['cor'] ?? '') }}">
+        Está concluído:<input type="checkbox" value="{{ old('conclusao', $tarefa['conclusao'] ?? '')}}" name="conclusao">
         <br>
         <br>
         <input type="submit" value="Gravar">
